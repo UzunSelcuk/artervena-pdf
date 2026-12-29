@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Collector's Illustrated PDF — Timber &amp; Page Audiobooks</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #24140a 0%, #120804 75%);
+      color: #f4ede1;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #1c1008;
+      border: 1px solid rgba(197, 160, 89, 0.65);
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+    }
+    .brand { text-align: center; margin-bottom: 22px; }
+    .logo {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2px solid #c5a059;
+      object-fit: cover;
+      margin-bottom: 10px;
+      box-shadow: 0 0 24px rgba(197, 160, 89, 0.28);
+    }
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #c5a059;
+    }
+    h1 {
+      margin: 8px 0 6px;
+      font-size: 24px;
+      color: #fbf7ee;
+      font-weight: normal;
+      line-height: 1.25;
+    }
+    .sub {
+      margin: 0;
+      font-size: 14px;
+      color: #cfc2ae;
+      line-height: 1.5;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #dfbe7e;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      background: #120804;
+      color: #fbf7ee;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: #dfbe7e; }
+    button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #d7b269, #b28a3f);
+      color: #120804;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    button:disabled { opacity: 0.65; cursor: wait; }
+    .err {
+      color: #ff8b8b;
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+    .success {
+      display: none;
+      text-align: center;
+      padding-top: 8px;
+    }
+    .dl-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #d7b269, #b28a3f);
+      color: #120804;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      margin: 16px 0 10px;
+    }
+    .dl-btn-sec {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 11px 16px;
+      border-radius: 7px;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      color: #dfbe7e;
+      text-decoration: none;
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+    .yt-link {
+      color: #dfbe7e;
+      font-size: 13px;
+      text-decoration: underline;
+    }
+    .foot {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(197, 160, 89, 0.2);
+      text-align: center;
+      font-size: 12px;
+      color: #9c8a72;
+    }
+    .foot a { color: #c5a059; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img class="logo" src="https://lh3.googleusercontent.com/d/13ie4-5GOXEbR9E49Y6mhEUMepd-Pb8W2=w240" alt="Timber & Page" />
+      <div class="kicker" id="kickerText">Timber &amp; Page Audiobooks</div>
+      <h1 id="bookTitle">Collector's Illustrated PDF</h1>
+      <p class="sub" id="subText">Free Illustrated Collector&rsquo;s PDF &bull; Vintage Engravings &bull; Chapter Index</p>
+    </div>
+
+    <form id="leadForm">
+      <div class="field">
+        <label for="name" id="lblName">Your Name</label>
+        <input id="name" type="text" placeholder="e.g. Alex" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="email" id="lblEmail">Email Address *</label>
+        <input id="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="note" id="lblNote">Next Classic You&rsquo;d Like Us to Narrate (Optional)</label>
+        <input id="note" type="text" placeholder="e.g. Dracula, Frankenstein, Poe..." />
+      </div>
+      <button id="submitBtn" type="submit">Unlock &amp; Email Free PDF</button>
+      <div id="errBox" class="err"></div>
+    </form>
+
+    <div id="successBox" class="success">
+      <p id="readyHeading" style="font-size:16px;color:#fbf7ee;margin-bottom:6px;">&#10024; Your Illustrated Edition is Ready!</p>
+      <p id="readySub" class="sub">We&rsquo;ve also sent a copy straight to your inbox.</p>
+      <a id="dlLink" class="dl-btn" href="#" target="_blank" rel="noopener">&#128214; Open &amp; Read PDF in Google Drive</a>
+      <a id="dlDirectLink" class="dl-btn-sec" href="#" target="_blank" rel="noopener">&#11015;&#65039; Direct File Download (.pdf)</a>
+      <div><a id="ytLink" class="yt-link" href="https://www.youtube.com/@TimberAndPage" target="_blank" rel="noopener">&#9654; Return to YouTube</a></div>
+    </div>
+
+    <div class="foot">
+      <span id="pressName">Timber &amp; Page Press</span> &bull;
+      <a id="footLink" href="https://www.youtube.com/@TimberAndPage" target="_blank" rel="noopener">youtube.com/@TimberAndPage</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var GAS_ENDPOINTS = {
+        ab2: "https://script.google.com/macros/s/AKfycbxqv2kdc9-cb2TG1sPpgKBRjF5sT8Y3lYbHfy4Pl-HaQc0vIp2hIdfhyjh4jCJ1shBJqg/exec",
+        ab1: "https://script.google.com/macros/s/AKfycbxQ2JzWe7dh7dVAsZkhrhYlMjCC0yg8w1_6USzXF-LNeujo1v2LsT71MEmvhmtdEbEA/exec"
+      };
+
+      var COPY = {
+        en: {
+          brand: "Timber & Page Audiobooks",
+          handle: "@TimberAndPage",
+          chUrl: "https://www.youtube.com/@TimberAndPage",
+          sub: "Free Illustrated Collector\u2019s PDF \u2022 Vintage Engravings \u2022 Chapter Index",
+          lblName: "Your Name",
+          phName: "e.g. Alex",
+          lblEmail: "Email Address *",
+          phEmail: "you@example.com",
+          lblNote: "Next Classic You\u2019d Like Us to Narrate (Optional)",
+          phNote: "e.g. Dracula, Frankenstein, Poe...",
+          btn: "Unlock & Email Free PDF",
+          wait: "Preparing your edition...",
+          readyTitle: "\u2728 Your Illustrated Edition is Ready!",
+          readySub: "We\u2019ve also queued a copy to your inbox.",
+          openBtn: "\ud83d\udcd6 Open & Read PDF Now",
+          directBtn: "\u2b07\ufe0f Direct PDF Download",
+          ytReturn: "\u25b6 Return to Timber & Page Audiobooks on YouTube",
+          errEmail: "Please enter a valid email address."
+        },
+        de: {
+          brand: "Timber & Page Hörbücher",
+          handle: "@TimberAndPageDE",
+          chUrl: "https://www.youtube.com/@TimberAndPageDE",
+          sub: "Kostenlose illustrierte Sammelausgabe (PDF) \u2022 Historische Gravuren \u2022 Kapitelverzeichnis",
+          lblName: "Ihr Name",
+          phName: "z. B. Lukas",
+          lblEmail: "E-Mail-Adresse *",
+          phEmail: "sie@beispiel.de",
+          lblNote: "Welchen Klassiker sollen wir als Nächstes vertonen? (Optional)",
+          phNote: "z. B. Dracula, Frankenstein, Kafka...",
+          btn: "Kostenloses PDF freischalten",
+          wait: "Ausgabe wird vorbereitet...",
+          readyTitle: "\u2728 Ihre illustrierte Ausgabe ist bereit!",
+          readySub: "Eine Kopie wurde ebenfalls an Ihr Postfach gesendet.",
+          openBtn: "\ud83d\udcd6 PDF jetzt öffnen & lesen",
+          directBtn: "\u2b07\ufe0f PDF direkt herunterladen",
+          ytReturn: "\u25b6 Zurück zu Timber & Page Hörbücher auf YouTube",
+          errEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+        }
+      };
+
+      var qs = new URLSearchParams(window.location.search);
+      var book = (qs.get("book") || "The Call of Cthulhu").trim();
+      var langRaw = (qs.get("lang") || "en").trim().toLowerCase().slice(0, 2);
+      var lang = COPY[langRaw] ? langRaw : "en";
+      var driveId = (qs.get("id") || "").trim();
+      var vid = (qs.get("vid") || "").trim();
+      var ch = (qs.get("ch") || "ab2").trim().toLowerCase();
+      var c = COPY[lang];
+
+      document.documentElement.lang = lang;
+      document.title = book + " — " + c.brand;
+      document.getElementById("kickerText").textContent = c.brand;
+      document.getElementById("bookTitle").textContent = book;
+      document.getElementById("subText").textContent = c.sub;
+      document.getElementById("lblName").textContent = c.lblName;
+      document.getElementById("name").placeholder = c.phName;
+      document.getElementById("lblEmail").textContent = c.lblEmail;
+      document.getElementById("email").placeholder = c.phEmail;
+      document.getElementById("lblNote").textContent = c.lblNote;
+      document.getElementById("note").placeholder = c.phNote;
+      document.getElementById("submitBtn").textContent = c.btn;
+      document.getElementById("readyHeading").textContent = c.readyTitle;
+      document.getElementById("readySub").textContent = c.readySub;
+      document.getElementById("dlLink").textContent = c.openBtn;
+      document.getElementById("dlDirectLink").textContent = c.directBtn;
+
+      var ytUrl = vid ? ("https://www.youtube.com/watch?v=" + encodeURIComponent(vid)) : c.chUrl;
+      var ytLink = document.getElementById("ytLink");
+      ytLink.href = ytUrl;
+      ytLink.textContent = c.ytReturn;
+
+      var footLink = document.getElementById("footLink");
+      footLink.href = c.chUrl;
+      footLink.textContent = "youtube.com/" + c.handle;
+
+      function isRealDriveId(s) {
+        return /^[A-Za-z0-9_-]{20,60}$/.test(s) && !/(pending|format|deluxe|facing|edition|scene)/i.test(s);
+      }
+
+      document.getElementById("leadForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var name = document.getElementById("name").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var note = document.getElementById("note").value.trim();
+        var err = document.getElementById("errBox");
+        var btn = document.getElementById("submitBtn");
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err.textContent = c.errEmail;
+          err.style.display = "block";
+          return;
+        }
+
+        err.style.display = "none";
+        btn.disabled = true;
+        btn.textContent = c.wait;
+
+        var gasUrl = (ch === "ab1") ? GAS_ENDPOINTS.ab1 : GAS_ENDPOINTS.ab2;
+        var payload = {
+          name: name,
+          email: email,
+          note: note,
+          book: book,
+          lang: langRaw || "en",
+          id: driveId,
+          vid: vid
+        };
+
+        // Cookie-less POST avoids Google multi-account ("Sorry, unable to open the file") bug completely.
+        try {
+          fetch(gasUrl, {
+            method: "POST",
+            mode: "no-cors",
+            credentials: "omit",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {}
+
+        setTimeout(function () {
+          document.getElementById("leadForm").style.display = "none";
+          if (isRealDriveId(driveId)) {
+            document.getElementById("dlLink").href =
+              "https://drive.google.com/file/d/" + encodeURIComponent(driveId) + "/view?usp=sharing";
+            document.getElementById("dlDirectLink").href =
+              "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(driveId);
+          } else {
+            document.getElementById("dlLink").style.display = "none";
+            document.getElementById("dlDirectLink").style.display = "none";
+          }
+          document.getElementById("successBox").style.display = "block";
+        }, 450);
+      });
+    })();
+  </script>
+</body>
+</html>
