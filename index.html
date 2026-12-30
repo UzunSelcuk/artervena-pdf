@@ -303,18 +303,8 @@
         };
 
         // Cookie-less POST avoids Google multi-account ("Sorry, unable to open the file") bug completely.
-        try {
-          fetch(gasUrl, {
-            method: "POST",
-            mode: "no-cors",
-            credentials: "omit",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
-            keepalive: true
-          }).catch(function () {});
-        } catch (e) {}
-
-        setTimeout(function () {
+        // Wait for Apps Script completion (bounded to 4.5s) and fall back to GET ?action=lead if POST fails.
+        function showSuccessView() {
           document.getElementById("leadForm").style.display = "none";
           if (isRealDriveId(driveId)) {
             document.getElementById("dlLink").href =
@@ -326,7 +316,57 @@
             document.getElementById("dlDirectLink").style.display = "none";
           }
           document.getElementById("successBox").style.display = "block";
-        }, 450);
+        }
+
+        function sendGetBeaconFallback() {
+          try {
+            var q = new URLSearchParams({
+              action: "lead",
+              name: payload.name,
+              email: payload.email,
+              note: payload.note,
+              book: payload.book,
+              lang: payload.lang,
+              id: payload.id,
+              vid: payload.vid
+            });
+            var beaconUrl = gasUrl + "?" + q.toString();
+            try {
+              var img = new Image();
+              img.src = beaconUrl;
+            } catch (imgErr) {}
+            return fetch(beaconUrl, {
+              method: "GET",
+              mode: "no-cors",
+              credentials: "omit",
+              keepalive: true
+            }).catch(function () {});
+          } catch (e) {
+            return Promise.resolve();
+          }
+        }
+
+        var postPromise;
+        try {
+          postPromise = fetch(gasUrl, {
+            method: "POST",
+            mode: "no-cors",
+            credentials: "omit",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(function () {
+            return sendGetBeaconFallback();
+          });
+        } catch (e) {
+          postPromise = sendGetBeaconFallback();
+        }
+
+        var timeoutPromise = new Promise(function (resolve) {
+          setTimeout(resolve, 4500);
+        });
+
+        Promise.race([postPromise, timeoutPromise]).then(showSuccessView, showSuccessView);
       });
     })();
   </script>
